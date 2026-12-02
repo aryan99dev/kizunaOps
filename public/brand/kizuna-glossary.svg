@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="gTitle gDesc">
+  <title id="gTitle">Protected technical glossary, English to Japanese</title>
+  <desc id="gDesc">Side-by-side English and Japanese support messages with locked infrastructure terms highlighted and verified.</desc>
+
+  <defs>
+    <linearGradient id="edgeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(99,102,241,0)" />
+      <stop offset="50%" stop-color="rgba(99,102,241,0.45)" />
+      <stop offset="100%" stop-color="rgba(99,102,241,0)" />
+    </linearGradient>
+    <linearGradient id="scanBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(99,102,241,0)" />
+      <stop offset="55%" stop-color="rgba(99,102,241,0.16)" />
+      <stop offset="100%" stop-color="rgba(99,102,241,0)" />
+    </linearGradient>
+    <pattern id="dots2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="rgba(255,255,255,0.08)" />
+    </pattern>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+      .sans { font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif; }
+      .scan { animation: scan 6.5s ease-in-out infinite; }
+      @keyframes scan { 0% { transform: translateX(-320px); } 100% { transform: translateX(1320px); } }
+      .pulse-lock { animation: lockPulse 3.2s ease-in-out infinite; }
+      @keyframes lockPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      .pulse-lock-2 { animation-delay: 1.1s; }
+      .pulse-lock-3 { animation-delay: 2.2s; }
+      .sweep { animation: sweepBand 6.5s linear infinite; }
+      @keyframes sweepBand { 0% { opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .scan, .pulse-lock, .sweep { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="250" fill="#09090b" />
+  <rect width="1200" height="250" fill="url(#dots2)" />
+  <rect x="0.5" y="0.5" width="1199" height="249" fill="none" stroke="rgba(255,255,255,0.08)" />
+
+  <g class="mono">
+    <text x="48" y="42" font-size="9" letter-spacing="2.4" fill="#52525b">PROTECTED TECHNICAL GLOSSARY</text>
+    <circle cx="1078" cy="38" r="2.4" fill="#10b981" class="pulse-lock" />
+    <text x="1090" y="42" font-size="9" letter-spacing="1.6" fill="#10b981">6 / 6 LOCKED</text>
+    <text x="1152" y="42" text-anchor="end" font-size="9" letter-spacing="1.6" fill="#71717a">100%</text>
+  </g>
+
+  <line x1="48" y1="56" x2="1152" y2="56" stroke="rgba(255,255,255,0.06)" />
+  <line x1="600" y1="72" x2="600" y2="196" stroke="rgba(255,255,255,0.07)" stroke-dasharray="2 5" />
+
+  <g class="scan">
+    <rect x="0" y="70" width="320" height="128" fill="url(#scanBand)" />
+  </g>
+
+  <text x="48" y="82" class="mono" font-size="8" letter-spacing="2" fill="#52525b">EN · SOURCE</text>
+  <text x="624" y="82" class="mono" font-size="8" letter-spacing="2" fill="#52525b">JA · 翻訳</text>
+
+  <!-- English body -->
+  <g class="sans" font-size="13.5" fill="#a1a1aa">
+    <text x="48" y="112">We froze the retry budget so the <tspan fill="#c0c1ff" font-weight="600">Connection Pool</tspan> could drain</text>
+    <text x="48" y="134">before the <tspan fill="#c0c1ff" font-weight="600">Failover</tspan>. The <tspan fill="#c0c1ff" font-weight="600">SSL Handshake</tspan> to JCB</text>
+    <text x="48" y="156">completed in 240ms and no <tspan fill="#c0c1ff" font-weight="600">504 Gateway Timeout</tspan> has been</text>
+    <text x="48" y="178">observed in the last 20 minutes.</text>
+  </g>
+
+  <!-- lock ticks -->
+  <g stroke="#6366f1" fill="none" stroke-width="1.2">
+    <rect x="196" y="100" width="7" height="6" rx="1.2" class="pulse-lock" />
+    <path d="M197.5 100v-2a2 2 0 0 1 4 0v2" class="pulse-lock" />
+    <rect x="126" y="122" width="7" height="6" rx="1.2" class="pulse-lock pulse-lock-2" />
+    <path d="M127.5 122v-2a2 2 0 0 1 4 0v2" class="pulse-lock pulse-lock-2" />
+    <rect x="196" y="144" width="7" height="6" rx="1.2" class="pulse-lock pulse-lock-3" />
+    <path d="M197.5 144v-2a2 2 0 0 1 4 0v2" class="pulse-lock pulse-lock-3" />
+  </g>
+
+  <!-- Japanese body -->
+  <g class="sans" font-size="12" fill="#71717a">
+    <text x="624" y="112">再試行バジェットを凍結し、<tspan fill="#c0c1ff" font-weight="600">Connection Pool</tspan> を</text>
+    <text x="624" y="132">排出してから <tspan fill="#c0c1ff" font-weight="600">Failover</tspan> を実施しました。</text>
+    <text x="624" y="152">JCBへの <tspan fill="#c0c1ff" font-weight="600">SSL Handshake</tspan> は240msで完了し、</text>
+    <text x="624" y="172">直近20分間 <tspan fill="#c0c1ff" font-weight="600">504 Gateway Timeout</tspan> は</text>
+    <text x="624" y="192">発生しておりません。</text>
+  </g>
+
+  <line x1="48" y1="206" x2="1152" y2="206" stroke="rgba(255,255,255,0.06)" />
+  <g class="mono" font-size="8" letter-spacing="1.3">
+    <text x="48" y="228" fill="#52525b">MASK → TRANSLATE → RESTORE</text>
+    <text x="300" y="228" fill="#3f3f46">[[TERM_0]] Connection Pool</text>
+    <text x="560" y="228" fill="#3f3f46">[[TERM_1]] Failover</text>
+    <text x="740" y="228" fill="#3f3f46">[[TERM_2]] SSL Handshake</text>
+    <text x="974" y="228" fill="#3f3f46">[[TERM_3]] 504 Gateway Timeout</text>
+    <text x="1152" y="228" text-anchor="end" fill="#10b981">VERIFIED</text>
+  </g>
+</svg>
